@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>College Pick'em</title>
-  <link rel="stylesheet" href="styles-v7.0.54.css">
+  <link rel="stylesheet" href="styles-v7.0.59.css">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
       <div class="eyebrow">THE SATURDAY SHEET</div>
       <div class="brand-row">
         <h1>College Pick'em</h1>
-        <span class="version-badge">v7.0.54</span>
+        <span class="version-badge">v7.0.59</span>
       </div>
       <p class="masthead-deck">Make the picks. Beat the number. Own Saturday.</p>
     </div>
@@ -121,6 +121,12 @@
         <div id="personalRank" class="summary-stat-small">—</div>
         <div class="summary-stat-label">Season ATS</div>
         <div id="personalAts" class="summary-stat-small">0-0-0 (—)</div>
+        <div id="personalBowlBlock" hidden>
+          <div class="summary-stat-label">Bowl Season Rank</div>
+          <div id="personalBowlRank" class="summary-stat-small">—</div>
+          <div class="summary-stat-label">Bowl Season ATS</div>
+          <div id="personalBowlAts" class="summary-stat-small">0-0-0 (—)</div>
+        </div>
       </div>
 
       <div class="summary-card week-status-summary">
@@ -231,6 +237,11 @@
             <p class="helper">Real weeks count toward the season. Weekly wins use the Game of the Week score prediction as the automatic tiebreaker.</p>
           </div>
         </div>
+        <div class="standings-mode-toggle">
+          <button type="button" class="active" data-standings-mode="season">Season</button>
+          <button type="button" data-standings-mode="bowl">Bowl Season</button>
+        </div>
+        <p id="standingsModeNote" class="helper"></p>
         <div id="seasonLeaderboard"><p>No graded real weeks yet.</p></div>
       </div>
 
@@ -384,6 +395,8 @@
             <label><span>Week number</span><input id="futureWeekNumber" type="number" min="2" max="20" value="2"></label>
             <button id="createFutureWeek" class="primary" type="button">Create Draft Week</button>
             <button id="createNextWeek" type="button">Create Next Week</button>
+            <label><span>Postseason week</span><select id="postseasonWeekPick"><option value="bowls-1">Bowl Games (Thru Christmas)</option><option value="bowls-2">Bowl Games (After Christmas)</option><option value="cfp-semifinals">CFP Semifinals</option><option value="national-championship">National Championship</option></select></label>
+            <button id="createBowlWeek" type="button">Create / Open Postseason Week</button>
           </div>
           <p id="futureWeekMsg" class="msg">Create Week 2 now if you want to prepare it before Week 1 is finished.</p>
           <div id="futureWeekList" class="future-week-list"></div>
@@ -432,7 +445,9 @@
           <div class="slate-builder-controls">
             <label><span>Season</span><input id="importSeason" type="number" min="2020" max="2100" value="2026"></label>
             <label><span>Week</span><input id="importWeek" type="number" min="1" max="20" value="1"></label>
-            <label><span>Games wanted</span><input id="importGameCount" type="number" min="1" max="30" value="20"></label>
+            <label class="postseason-only" hidden><span>Games from</span><input id="importFrom" type="date"></label>
+            <label class="postseason-only" hidden><span>Games through</span><input id="importTo" type="date"></label>
+            <label><span>Games wanted</span><input id="importGameCount" type="number" min="1" max="80" value="20"></label>
             <button id="importEspnSlate" class="admin-primary">Load ESPN Slate</button>
           </div>
           <p id="importSlateMsg" class="msg"></p>
@@ -489,6 +504,6 @@
 </footer>
 
 
-<script type="module" src="app-v7.0.54.js"></script>
+<script type="module" src="app-v7.0.59.js"></script>
 </body>
 </html>

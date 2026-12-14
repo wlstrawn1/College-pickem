@@ -1,12 +1,18 @@
-# College Pick'em V7.0.54
 
-Add picks for someone who submitted manually.
+## v7.0.55
+- Bowl Games week: Admin > Week Management > "Create Bowl Games Week" makes a week labeled "Bowl Games" (id `bowl-games`) that sorts after all regular weeks and becomes the player default once published.
+- ESPN import for the Bowl Games week pulls from ESPN's postseason feed (merging all postseason weeks) instead of the regular season.
+- Games wanted cap raised to 80. One lock time covers the whole bowl card.
 
-What's new:
-- The "Missing Picks" list on the Admin tab (players who haven't submitted for the current week) now has an "Add Picks" button next to each name.
-- Clicking it opens the same picks editor as V7.0.51's "Edit Picks" tool, but starts blank and creates their entry directly when you save — same dropdown-per-game interface, plus their tiebreaker prediction if this week has one.
-- The created entry is marked as a real submission (name, email, submittedAt all get set), so it shows up correctly in Weekly Tracking, Season Leaderboard, and their own My Picks / Week Record just like anyone who submitted through the app themselves.
-- Works regardless of the week being locked, since this is an admin action.
-- Includes all V7.0.53 functionality (home team listed second in every matchup).
+## v7.0.56
+- Postseason is split into separate weeks: Bowl Games (Thru Christmas), Bowl Games (After Christmas), CFP Semifinals, National Championship. Create each from Admin > Week Management > Postseason week.
+- ESPN import for postseason weeks has editable "Games from / through" dates to filter the slate; game count and points (1-5) are editable per game.
 
-No Firestore rules changes are required — admin create/write access to any entry was already covered.
+## v7.0.57
+- Postseason weeks have no tiebreaker (no score-prediction box, no tiebreak column) except the National Championship, which keeps one.
+
+## v7.0.58
+- Season Leaderboard now has a Season / Bowl Season toggle. Bowl Season counts only postseason weeks; top-three ties use the National Championship score prediction.
+
+## v7.0.59
+- Personal summary card shows Bowl Season Rank and ATS once bowl games have been graded.
