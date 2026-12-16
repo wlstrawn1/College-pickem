@@ -16,3 +16,6 @@
 
 ## v7.0.59
 - Personal summary card shows Bowl Season Rank and ATS once bowl games have been graded.
+
+## v7.0.60
+- Commissioner accounts now appear in "Players Still Needing Picks" so the commissioner can add their own late picks.
